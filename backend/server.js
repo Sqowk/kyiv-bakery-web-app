@@ -26,7 +26,9 @@ const PORT = process.env.PORT || 5000;
 const FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:5173";
 const JWT_SECRET = process.env.JWT_SECRET || "bakery_super_secret_key_2026";
 
-const UPLOADS_DIR = path.join(__dirname, "uploads");
+const UPLOADS_DIR =
+  process.env.UPLOADS_DIR ||
+  path.join(process.env.DATA_DIR || __dirname, "uploads");
 
 const ORDER_STATUSES = [
   "new",
@@ -150,8 +152,8 @@ function adminRequired(req, res, next) {
 
 app.get("/", (req, res) => {
   res.json({
-    message: "Kyiv Bakery API is running",
-    project: "Київська пекарня",
+    message: "Bakery API is running",
+    project: "The aroma of fresh bread",
     database: "SQLite",
     location: "Kyiv, Ukraine",
     note: "Educational diploma project. Not a commercial website.",
@@ -161,7 +163,10 @@ app.get("/", (req, res) => {
 app.get("/api/health", (req, res) => {
   res.json({
     status: "ok",
+    project: "The aroma of fresh bread",
     database: "SQLite",
+    dataDir: process.env.DATA_DIR || path.join(__dirname, "data"),
+    uploadsDir: UPLOADS_DIR,
     time: new Date().toISOString(),
   });
 });
@@ -917,8 +922,10 @@ app.use((err, req, res, next) => {
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Bakery API is running on http://localhost:${PORT}`);
-  console.log("Project: Київська пекарня");
+  console.log("Project: The aroma of fresh bread");
   console.log("Database: SQLite");
+  console.log(`Data directory: ${process.env.DATA_DIR || path.join(__dirname, "data")}`);
+  console.log(`Uploads directory: ${UPLOADS_DIR}`);
   console.log("Location: Kyiv, Ukraine");
   console.log("Admin login: BohdanStudent");
   console.log("Admin password: Bohdan2007");

@@ -51,7 +51,6 @@ function App() {
   const [adminUsers, setAdminUsers] = useState([]);
 
   const [myOrders, setMyOrders] = useState([]);
-  const [lastOrder, setLastOrder] = useState(null);
 
   const [productForm, setProductForm] = useState({
     name: "",
@@ -138,7 +137,7 @@ function App() {
 
     if (!availableProducts.length) return [];
 
-    const storageKey = "kyivBakeryFeaturedProducts";
+    const storageKey = "aromaFreshBreadFeaturedProducts";
     const todayKey = getTodayKey();
 
     try {
@@ -495,7 +494,6 @@ function App() {
     setUser(null);
     setPage("home");
     setMyOrders([]);
-    setLastOrder(null);
   };
 
   const createOrder = async () => {
@@ -545,7 +543,6 @@ function App() {
       }
 
       setCart([]);
-      setLastOrder(data);
       loadProducts();
       loadMyOrders();
 
@@ -627,7 +624,6 @@ function App() {
         return;
       }
 
-      setLastOrder(data.order);
       setPaymentOrder(data.order);
       loadMyOrders();
 
@@ -942,7 +938,7 @@ function App() {
         <header className="header">
           <button className="logo logo-button" onClick={() => setPage("home")}>
             <span className="logo-icon">🥐</span>
-            <span>Київська пекарня</span>
+            <span>The aroma of fresh bread</span>
           </button>
 
           <div className="header-actions">
@@ -1197,7 +1193,7 @@ function App() {
         <header className="header">
           <button className="logo logo-button" onClick={() => setPage("home")}>
             <span className="logo-icon">🥐</span>
-            <span>Київська пекарня</span>
+            <span>The aroma of fresh bread</span>
           </button>
 
           <div className="header-actions">
@@ -1548,7 +1544,7 @@ function App() {
       <header className="header">
         <button className="logo logo-button" onClick={() => setPage("home")}>
           <span className="logo-icon">🥐</span>
-          <span>Київська пекарня</span>
+          <span>The aroma of fresh bread</span>
         </button>
 
         <nav className="nav">
@@ -1602,17 +1598,16 @@ function App() {
       <main>
         <section className="hero" id="home">
           <div className="hero-content">
-            <p className="eyebrow">Київська пекарня</p>
+            <p className="eyebrow">Пекарня у Києві</p>
 
             <h1>Місце, де аромат свіжого хліба починає день</h1>
 
             <p className="hero-text">
-              «Київська пекарня» — це навчальний вебзастосунок для закладу, який
-              поєднує атмосферу маленької міської пекарні та зручність
-              онлайн-замовлень. За легендою проєкту, пекарня починалася з
-              невеликої майстерні у Києві, де щодня випікали хліб для сусідів,
-              а з часом перетворилася на сучасний сервіс із каталогом, кошиком,
-              кабінетом клієнта та адмін-панеллю.
+              «The aroma of fresh bread» — це навчальний вебзастосунок для
+              пекарні, яка працює в Києві. За легендою проєкту, пекарня
+              починалася з невеликої майстерні, де щодня випікали хліб для
+              сусідів, а з часом перетворилася на сучасний сервіс із каталогом,
+              кошиком, кабінетом клієнта та адмін-панеллю.
             </p>
 
             <div className="hero-actions">
@@ -1854,11 +1849,10 @@ function App() {
 
           <div className="about-text">
             <p>
-              За концепцією дипломного проєкту, «Київська пекарня» почалася як
-              невеликий сімейний заклад, де головною ідеєю було готувати хліб і
-              випічку так, щоб клієнт відчував домашній смак та турботу.
-              Основою асортименту стали класичний хліб, круасани, булочки,
-              десерти та гарячі напої.
+              За концепцією дипломного проєкту, «The aroma of fresh bread»
+              почалася як невеликий заклад у Києві, де головною ідеєю було
+              готувати хліб і випічку так, щоб клієнт відчував домашній смак та
+              турботу.
             </p>
 
             <p>
@@ -2209,7 +2203,7 @@ function App() {
 
       <footer className="footer" id="contacts">
         <div>
-          <h3>Київська пекарня</h3>
+          <h3>The aroma of fresh bread</h3>
           <p>
             Навчальний вебзастосунок пекарні з каталогом, кошиком,
             користувачами, адмін-панеллю, SQLite-базою даних та тестовою
@@ -2218,7 +2212,7 @@ function App() {
         </div>
 
         <div>
-          <p>Email: info@kyiv-bakery.ua</p>
+          <p>Email: info@aroma-bakery.ua</p>
           <p>Телефон: 095 390 87 34</p>
           <p>Адреса: м. Київ, вул. Хрещатик, 24</p>
 
